@@ -1,19 +1,18 @@
 # Datasets
 
-`reproduce.py` uses the **LMA Effort** dataset (Kim et al., ACM TAP 2022). Place
-the dataset zip in this directory as `extracted_fingerless-*.zip`, or an already
-extracted `data/extracted_fingerless/` folder of BVH files. On the first run,
-`reproduce.py` extracts the zip and builds the dataset cache `lma_effort.pkl`
-here. These files are not tracked in git (see `../.gitignore`).
+This directory ships **`extracted_fingerless.zip`** — the **LMA Effort** dataset
+(Kim, Neff, Lee; ACM TAP 2022) with the finger joints removed, giving the
+**22-joint** skeleton the released checkpoints were trained on. On the first run,
+`reproduce.py` extracts it and builds the dataset cache `lma_effort.pkl` here (the
+extracted folder and the cache are not tracked in git; the zip is).
 
-**Important — the skeleton must match the released checkpoints.** The models
-were trained on a **finger-removed** version of the LMA Effort skeleton
-(**22 joints**; hence the `extracted_fingerless` naming). A raw LMA Effort
-download that still contains finger joints yields a skeleton with more joints
-and will **not** match the checkpoints — `reproduce.py` stops with a clear
-message in that case. If you cannot reproduce the exact 22-joint preprocessing
-yourself, please request the preprocessed `extracted_fingerless` dataset from
-the authors.
+The original **LMA Effort Database** is released under **CC0 1.0** (public-domain
+dedication, https://doi.org/10.7910/DVN/UHBESG), so this finger-removed derivative
+is redistributed here under the same terms. Per the dataset authors' request:
+*"The data used in this project was obtained from https://doi.org/10.7910/DVN/UHBESG."*
+
+`reproduce.py` requires this 22-joint skeleton; if a dataset with a different
+joint count is substituted, it stops with a clear message.
 
 Datasets used in the paper and where to obtain them:
 

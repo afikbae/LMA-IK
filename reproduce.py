@@ -108,8 +108,9 @@ def main() -> None:
             f"Dataset skeleton has {ds.num_joints} joints, but the released "
             f"checkpoints were trained on a {NUM_JOINTS}-joint skeleton. The models "
             f"use the finger-removed LMA Effort skeleton; a raw LMA Effort download "
-            f"that still contains finger joints will not match. Please use the "
-            f"preprocessed dataset provided by the authors (see data/README.md).")
+            f"that still contains finger joints will not match. This repository "
+            f"ships the correct dataset as data/extracted_fingerless.zip; see "
+            f"data/README.md.")
     fk = ds.converter
     laban = ds.laban
     lim = {k: (float(v[0]), float(v[1])) for k, v in ds.laban_limits.items()}

@@ -21,6 +21,7 @@ env/
 !/checkpoints/synthesizer.pth
 /data/*
 !/data/README.md
+!/data/extracted_fingerless.zip
 /results/*
 !/results/.gitkeep
 
