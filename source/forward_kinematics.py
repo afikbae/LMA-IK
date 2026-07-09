@@ -200,7 +200,11 @@ class ForwardKinematics:
             world_positions[0] = root_base
         world_rotations[0] = intrinsic[0]
 
-        for joint_idx in range(1, self.num_joints):
+        # Iterate over the joints actually present in ``rotations`` (its own
+        # ``num_joints``), not ``self.num_joints``: ``intrinsic`` and the output
+        # lists are sized by the input, so using ``self.num_joints`` overflows
+        # whenever the skeleton has more joints than the passed rotations.
+        for joint_idx in range(1, num_joints):
             parent_idx = self.parent[joint_idx]
             parent_pos = world_positions[parent_idx]
             parent_rot = world_rotations[parent_idx]

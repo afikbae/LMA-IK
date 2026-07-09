@@ -103,6 +103,13 @@ def main() -> None:
     torch.manual_seed(SEED)
 
     ds = MotionDataset.load(PKL, device=DEVICE)
+    if ds.num_joints != NUM_JOINTS:
+        sys.exit(
+            f"Dataset skeleton has {ds.num_joints} joints, but the released "
+            f"checkpoints were trained on a {NUM_JOINTS}-joint skeleton. The models "
+            f"use the finger-removed LMA Effort skeleton; a raw LMA Effort download "
+            f"that still contains finger joints will not match. Please use the "
+            f"preprocessed dataset provided by the authors (see data/README.md).")
     fk = ds.converter
     laban = ds.laban
     lim = {k: (float(v[0]), float(v[1])) for k, v in ds.laban_limits.items()}
